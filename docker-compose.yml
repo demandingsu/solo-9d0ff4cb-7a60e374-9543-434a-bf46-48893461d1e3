@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    container_name: eclipse-watch
+    ports:
+      - "8000:8000"
+    volumes:
+      - eclipse-data:/data
+    environment:
+      DB_PATH: /data/observatory.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  eclipse-data:
